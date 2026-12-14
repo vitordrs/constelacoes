@@ -79,6 +79,13 @@ h1 {
   letter-spacing: .04em;
 }
 
+h2 {
+  margin: 17px 0 4px;
+  font: 300 clamp(48px, 8vw, 36px)/1.05
+    "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .04em;
+}
+
 h1 span {
   color: var(--gold);
   font-style: italic;
