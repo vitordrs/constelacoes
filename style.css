@@ -1,0 +1,286 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  --navy: #071426;
+  --gold: #d8bd78;
+  --pale: #f1e5c4;
+  --muted: #9ba9ba;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  background: #030a13;
+  color: var(--pale);
+  font-family: Montserrat, Arial, sans-serif;
+}
+
+.album {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ESTRUTURA DO PÔSTER */
+
+.poster {
+  width: min(100%, 820px);
+  min-height: 1100px;
+  padding: 55px 48px 42px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #122943 0,
+    #091a2d 42%,
+    #061222 78%
+  );
+
+  border: 1px solid #8e7544;
+}
+
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #8e754466;
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
+  z-index: 1;
+}
+
+/* CABEÇALHO */
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .32em;
+}
+
+h1 {
+  margin: 17px 0 4px;
+  font: 300 clamp(48px, 8vw, 76px)/1.05
+    "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .04em;
+}
+
+h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.subtitle {
+  margin: 0;
+  color: #e7d6ac;
+  font: italic 25px "Cormorant Garamond", Georgia, serif;
+}
+
+/* ÁREA DO MAPA */
+
+.sky-wrap {
+  width: min(100%, 650px);
+  margin: 30px auto 20px;
+  position: relative;
+}
+
+.sky-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* ORIENTAÇÃO DO MAPA */
+
+.compass {
+  position: absolute;
+  z-index: 2;
+  color: var(--gold);
+  font: 11px Montserrat, sans-serif;
+  letter-spacing: .18em;
+}
+
+.north {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.south {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.east {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.west {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* RODAPÉ */
+
+.poster-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #a88e584d;
+  padding-top: 19px;
+}
+
+.location {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .32em;
+}
+
+.moment {
+  margin: 0;
+  color: #d7c69e;
+  font-size: 10px;
+  letter-spacing: .13em;
+}
+
+.note {
+  margin: 18px 0 0;
+  color: #e7d6ac;
+  font: italic 20px "Cormorant Garamond", Georgia, serif;
+}
+
+.disclaimer {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 0;
+  }
+
+  .album {
+    gap: 20px;
+  }
+
+  .poster {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 19px 30px;
+    border: 0;
+  }
+
+  .poster::before {
+    inset: 8px;
+  }
+
+  .sky-wrap {
+    margin: 30px auto 20px;
+  }
+
+  .moment {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+}
+
+/* IMPRESSÃO */
+
+@page {
+  size: 50cm 70cm;
+  margin: 0;
+}
+
+@media print {
+
+  body {
+    padding: 0;
+    background: var(--navy);
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .album {
+    display: block;
+  }
+
+  .poster {
+    width: 50cm;
+    height: 70cm;
+    min-height: 0;
+    margin: 0;
+    padding: 3.3cm 2.5cm 2.5cm;
+    border: 0;
+
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .poster:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .poster::before {
+    inset: 1.1cm;
+  }
+
+  .sky-wrap {
+    width: 39cm;
+    margin: 2cm auto 1cm;
+  }
+
+  .eyebrow,
+  .location {
+    font-size: 18pt;
+  }
+
+  h1 {
+    font-size: 82pt;
+  }
+
+  .subtitle {
+    font-size: 32pt;
+  }
+
+  .moment {
+    font-size: 15pt;
+  }
+
+  .note {
+    font-size: 30pt;
+  }
+
+  .disclaimer {
+    font-size: 10pt;
+  }
+
+}
